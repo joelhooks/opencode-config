@@ -27,11 +27,13 @@
   
   // === Permissions ===
   "permission": {
-    // .env reads without prompts
+    // Keep secrets out of the model's context: never let agents read .env files.
+    // (An earlier version of this config allowed these reads; see issue #5.)
     "read": {
-      ".env": "allow",
-      ".env.*": "allow",
-      ".env-*": "allow"
+      ".env": "deny",
+      ".env.*": "deny",
+      ".env-*": "deny",
+      ".env.example": "allow"
     },
     "external_directory": "allow",
     // Only deny the truly catastrophic - everything else just runs
