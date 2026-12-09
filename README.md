@@ -21,7 +21,7 @@
 
 An [OpenCode](https://opencode.ai) configuration that turns Claude into a multi-agent system. You describe what you want. It decomposes the work, spawns parallel workers, tracks what strategies work, and adapts. Anti-patterns get detected. Proven patterns get promoted. Confidence decays unless revalidated.
 
-Built on [`joelhooks/swarmtools`](https://github.com/joelhooks/swarmtools) - multi-agent orchestration with outcome-based learning.
+Built on [`joelhooks/swarm-tools`](https://github.com/joelhooks/swarm-tools) - multi-agent orchestration with outcome-based learning.
 
 > [!IMPORTANT]
 > **This is an OpenCode config, not a standalone tool.** Everything runs inside OpenCode. The CLIs (`swarm`, `cass`) are backends that agents call - not meant for direct human use.
@@ -60,7 +60,7 @@ ollama serve
 ollama pull nomic-embed-text
 
 # Cross-agent session search (optional but recommended)
-npm install -g cass-search
+brew install dicklesworthstone/tap/cass  # or see github.com/Dicklesworthstone/coding_agent_session_search
 cass index
 cass --version  # 0.1.35+
 ```
@@ -96,7 +96,7 @@ The agent orchestrates everything. You just describe what you want.
 
 OpenCode merges configuration from multiple sources with defined precedence. Higher-precedence sources override earlier ones, so keep defaults in shared configs and project-specific overrides close to the repo.
 
-Permissions support `allow`, `ask`, and `deny` rules. When multiple rules match, the last match wins. Reads from `.env` files are denied by default, so add explicit allowances when you need them.
+Permissions support `allow`, `ask`, and `deny` rules. When multiple rules match, the last match wins. Reads from `.env` files are denied, and this config keeps it that way so secrets never land in the model's context. Older versions of this config allowed those reads; if you copied it before December 2026, change the `.env` rules under `permission.read` to `deny`.
 
 ## Workflow Notes
 
@@ -108,7 +108,7 @@ Permissions support `allow`, `ask`, and `deny` rules. When multiple rules match,
 | Tool   | Version | Install Command                  |
 | ------ | ------- | -------------------------------- |
 | swarm  | 0.30.0  | `npm i -g opencode-swarm-plugin` |
-| cass   | 0.1.35  | `npm i -g cass-search`           |
+| cass   | 0.1.35  | `brew install dicklesworthstone/tap/cass` |
 | ollama | 0.13.1  | `brew install ollama`            |
 
 **Embedding model:** `nomic-embed-text` (required for hivemind and pdf-brain)
@@ -228,7 +228,7 @@ Workers get disposable context. Coordinator context stays clean. Parallel work d
 ╚══════╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝
 ```
 
-**Built on [`joelhooks/swarmtools`](https://github.com/joelhooks/swarmtools)** - the core innovation.
+**Built on [`joelhooks/swarm-tools`](https://github.com/joelhooks/swarm-tools)** - the core innovation.
 
 ### The System
 
@@ -405,7 +405,7 @@ Load via `@knowledge/file-name.md` references when relevant.
 
 ## Credits
 
-- **[joelhooks/swarmtools](https://github.com/joelhooks/swarmtools)** - The swarm orchestration core
+- **[joelhooks/swarm-tools](https://github.com/joelhooks/swarm-tools)** - The swarm orchestration core
 - **[nexxeln/opencode-config](https://github.com/nexxeln/opencode-config)** - `/rmslop`, notify plugin, Effect-TS patterns
 - **[OpenCode](https://opencode.ai)** - The foundation
 
